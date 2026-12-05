@@ -3,16 +3,17 @@
 ' ---------------------------------------------------------------------------------------------------------------
 
 
-#Define N 6     ' N = Número de dimensiones, en este caso son 6.
+#Define N 6     ' <--------------------------------------- N = Número de dimensiones, en este caso son 6.
 
 Dim As Integer d(N), ad(N), incr(N), dx2(N), errr(N)
 Dim As Integer dim_(N), old_(N), new_(N)
 Dim As Integer i, k, primary
 
 Do
-    Input "Dim1: ", new_(1) : Input "Dim2: ", new_(2)   ' Hay que declarar tantos "input" y "new_()" como dimensiones necesites.
-    Input "Dim3: ", new_(3) : Input "Dim4: ", new_(4)   ' Puedes simplificarlo aún más con un bucle "for-next" para esas n-dimensiones como entrada. 
-    Input "Dim5: ", new_(5) : Input "Dim6: ", new_(6)
+	 For i = 1 To N              ' Se entra por teclado todos los valores, tantos como dimensiones hayamos declarado.
+	 	Print "Dim"+Str(i)+": ";
+	 	Input new_(i)
+	 Next 
 
     ' --- Deltas, signos y magnitudes ---
     For i = 1 To N
@@ -33,8 +34,12 @@ Do
         If i <> primary Then errr(i) = dx2(i) - ad(primary)
     Next
     
-    Print dim_(1); " "; dim_(2); " "; dim_(3); " "; dim_(4); " "; dim_(5); " "; dim_(6)  ' Se imprime tantos "dim_()" como dimensiones hayamos declarado arriba.
-
+    For i = 1 To N              ' Se imprime en pantalla todos los valores iniciales, tantos como dimensiones hayamos declarado.
+	 	Print dim_(i); "   ";
+    Next
+    
+    Print                       ' Imprime en pantalla un retorno de carro o nueva línea.
+    
     ' --- Recorrido ---
     For k = 1 To ad(primary)
         For i = 1 To N
@@ -47,7 +52,12 @@ Do
             End If
         Next
         dim_(primary) += incr(primary)
-        Print dim_(1); " "; dim_(2); " "; dim_(3); " "; dim_(4); " "; dim_(5); " "; dim_(6)  ' Se imprime tantos "dim_()" como dimensiones hayamos declarado arriba.
+        
+        For i = 1 To N              ' Se imprime en pantalla todos los valores calculados, tantos como dimensiones hayamos declarado.
+	 	    Print dim_(i); "   ";
+        Next
+        
+        Print                       ' Imprime en pantalla un retorno de carro o nueva línea.
     Next
 
     For i = 1 To N
